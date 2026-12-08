@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: alumni-update
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/alumni_erp?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:root}
+  jpa:
+    open-in-view: false
+    hibernate:
+      # The schema is owned by database/*.sql scripts; Hibernate only checks it matches the entities.
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:missing-client-id}
+            client-secret: ${GOOGLE_CLIENT_SECRET:missing-client-secret}
+            scope: openid,profile,email
+
+logging:
+  level:
+    edu.iiitb.alumni: INFO
